@@ -1,0 +1,98 @@
+
+{
+  "Early Blight": {
+    "description": "A fungal disease that commonly affects older tomato leaves.",
+    "symptoms": [
+      "Brown circular spots with concentric rings",
+      "Yellowing around affected areas",
+      "Premature leaf drop"
+    ],
+    "causes": "Fungi of the genus Alternaria.",
+    "prevention": [
+      "Practise crop rotation",
+      "Improve air circulation",
+      "Avoid overhead watering"
+    ],
+    "recommendations": [
+      "Inspect affected and nearby plants",
+      "Remove affected leaves appropriately",
+      "Seek advice from an agricultural specialist if symptoms spread"
+    ]
+  },
+  "Healthy": {
+    "description": "The model has not identified visible symptoms of the supported disease classes.",
+    "symptoms": [
+      "Generally green leaves",
+      "No obvious disease spots",
+      "Normal leaf development"
+    ],
+    "causes": "No supported disease identified by the model.",
+    "prevention": [
+      "Maintain appropriate watering",
+      "Provide sufficient sunlight",
+      "Inspect plants regularly"
+    ],
+    "recommendations": [
+      "Continue regular plant care",
+      "Monitor leaves for new symptoms",
+      "Maintain suitable soil conditions"
+    ]
+  },
+  "Late Blight": {
+    "description": "A potentially serious disease that can spread rapidly under favourable environmental conditions.",
+    "symptoms": [
+      "Irregular dark or water-soaked leaf spots",
+      "Brown patches on leaves",
+      "White growth under humid conditions"
+    ],
+    "causes": "Phytophthora infestans, a fungus-like pathogen.",
+    "prevention": [
+      "Avoid prolonged leaf wetness",
+      "Improve plant spacing",
+      "Use healthy planting materials"
+    ],
+    "recommendations": [
+      "Inspect nearby plants",
+      "Avoid spreading affected plant material",
+      "Seek prompt agricultural advice"
+    ]
+  },
+  "Leaf Mold": {
+    "description": "A fungal disease commonly associated with humid growing conditions.",
+    "symptoms": [
+      "Yellow patches on upper leaf surfaces",
+      "Olive-brown growth beneath leaves",
+      "Drying of affected leaves"
+    ],
+    "causes": "Passalora fulva, also known as Fulvia fulva.",
+    "prevention": [
+      "Improve ventilation",
+      "Reduce excessive humidity",
+      "Maintain adequate plant spacing"
+    ],
+    "recommendations": [
+      "Inspect the underside of leaves",
+      "Improve growing conditions",
+      "Monitor affected plants regularly"
+    ]
+  },
+  "Yellow Leaf Curl Virus": {
+    "description": "A viral disease that can affect tomato growth and fruit production.",
+    "symptoms": [
+      "Upward curling of leaves",
+      "Yellowing of leaf margins",
+      "Stunted plant growth"
+    ],
+    "causes": "Tomato yellow leaf curl virus, commonly transmitted by whiteflies.",
+    "prevention": [
+      "Use healthy planting materials",
+      "Monitor whitefly populations",
+      "Consider resistant tomato varieties"
+    ],
+    "recommendations": [
+      "Inspect nearby tomato plants",
+      "Monitor potential insect vectors",
+      "Consult an agricultural specialist"
+    ]
+  }
+}

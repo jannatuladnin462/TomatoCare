@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TomatoCare | Model Comparison</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <nav class="navbar">
+
+        <div class="logo">🍅 TomatoCare</div>
+
+        <div class="nav-links">
+
+            <a href="/">Home</a>
+            <a href="/#detection">Disease Detection</a>
+            <a href="/comparison">Model Comparison</a>
+            <a href="/#about">About</a>
+
+        </div>
+
+    </nav>
+
+
+    <!-- Hero Section -->
+
+    <section class="hero">
+
+        <span class="hero-badge">
+            Comparative Study of CNN Architectures
+        </span>
+
+        <h1>CNN Model Performance Comparison</h1>
+
+        <p>
+            Comparative evaluation of ResNet50,
+            MobileNetV2 and EfficientNetB0 for
+            tomato leaf disease classification.
+        </p>
+
+    </section>
+
+
+    <!-- Model Overview -->
+
+    <section class="comparison-section">
+
+        <h2>Evaluated CNN Architectures</h2>
+
+        <div class="model-grid">
+
+            <div class="model-card">
+
+                <h3>ResNet50</h3>
+
+                <p>
+                    Uses residual connections to support
+                    deep neural network training.
+                </p>
+
+            </div>
+
+            <div class="model-card">
+
+                <h3>MobileNetV2</h3>
+
+                <p>
+                    A lightweight CNN architecture
+                    designed for computational efficiency.
+                </p>
+
+            </div>
+
+            <div class="model-card">
+
+                <h3>EfficientNetB0</h3>
+
+                <p>
+                    Balances network depth, width
+                    and image resolution.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Performance Table -->
+
+    <section class="comparison-section">
+
+        <h2>Classification Performance</h2>
+
+        <p class="section-description">
+            Evaluation results obtained using
+            the same held-out test dataset.
+        </p>
+
+        <div class="table-container">
+
+            <table class="comparison-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Model</th>
+                        <th>Accuracy (%)</th>
+                        <th>Precision (%)</th>
+                        <th>Recall (%)</th>
+                        <th>F1-Score (%)</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in results %}
+
+                    <tr>
+
+                        <td>{{ row.Model }}</td>
+
+                        <td>
+                            {{ "%.2f"|format(row.Accuracy * 100) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(row.Precision_Macro * 100) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(row.Recall_Macro * 100) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(row.F1_Score_Macro * 100) }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="section-description">
+            Precision, recall and F1-score use macro averaging.
+        </p>
+
+    </section>
+
+
+    <!-- Efficiency Table -->
+
+    <section class="comparison-section">
+
+        <h2>Computational Efficiency</h2>
+
+        <div class="table-container">
+
+            <table class="comparison-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Model</th>
+                        <th>Training Time (min)</th>
+                        <th>Total Parameters</th>
+                        <th>Weights Size (MiB)</th>
+                        <th>Inference Time (ms)</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for row in results %}
+
+                    <tr>
+
+                        <td>{{ row.Model }}</td>
+
+                        <td>
+                            {{ "%.2f"|format(row.Total_Training_Minutes) }}
+                        </td>
+
+                        <td>
+                            {{ "{:,}".format(row.Total_Parameters|int) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(row.Weights_Size_MiB) }}
+                        </td>
+
+                        <td>
+                            {{ "%.2f"|format(row.Average_Inference_ms) }}
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+    <!-- Comparison Graphs -->
+
+    <section class="comparison-section">
+
+        <h2>Performance Visualization</h2>
+
+        <div class="graph-grid">
+
+            <div class="graph-card">
+
+                <h3>Classification Performance</h3>
+
+                <img
+                    src="{{ url_for('static', filename='images/CNN_Performance_Comparison.png') }}"
+                    alt="CNN Performance Comparison">
+
+            </div>
+
+            <div class="graph-card">
+
+                <h3>Training Time Comparison</h3>
+
+                <img
+                    src="{{ url_for('static', filename='images/CNN_Training_Time_Comparison.png') }}"
+                    alt="CNN Training Time Comparison">
+
+            </div>
+
+            <div class="graph-card">
+
+                <h3>Model Size Comparison</h3>
+
+                <img
+                    src="{{ url_for('static', filename='images/CNN_Model_Size_Comparison.png') }}"
+                    alt="CNN Model Size Comparison">
+
+            </div>
+
+            <div class="graph-card">
+
+                <h3>Inference Time Comparison</h3>
+
+                <img
+                    src="{{ url_for('static', filename='images/CNN_Inference_Time_Comparison.png') }}"
+                    alt="CNN Inference Time Comparison">
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Recommended Model -->
+
+    <section class="recommendation-section">
+
+        <h2>Selected CNN Model</h2>
+
+        <h1>EfficientNetB0</h1>
+
+        <p>
+            EfficientNetB0 was selected based on
+            the lowest validation loss among
+            the evaluated CNN architectures.
+        </p>
+
+        <a href="/#detection" class="hero-button">
+            Try Disease Detection
+        </a>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>© 2026 TomatoCare | CSC649 Project</p>
+
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>TomatoCare | Tomato Leaf Disease Detection</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        #uploadSection[hidden],
+        #cameraSection[hidden],
+        #cameraSection [hidden] {
+            display: none !important;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">🍅 TomatoCare</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#detection">Disease Detection</a>
+            <a href="/comparison">Model Comparison</a>
+             <a href="#plantHistorySection">Plant History</a>
+            <a href="#about">About</a>
+        </div>
+
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <span class="hero-badge">
+            AI-Powered Plant Disease Detection
+        </span>
+
+        <h1>Tomato Leaf Disease Detection</h1>
+
+        <p>
+            Identify tomato leaf diseases using
+            deep learning and transfer learning technology.
+        </p>
+
+        <a href="#detection" class="hero-button">
+            Start Detection
+        </a>
+
+    </section>
+
+    <!-- Detection Section -->
+    <section id="detection" class="detection-section">
+
+        <h2>Detect Tomato Leaf Disease</h2>
+
+        <p>
+            Upload or capture a tomato leaf image and
+            select a CNN model to identify its condition.
+        </p>
+
+        <div class="detection-container">
+
+            <!-- Input Panel -->
+            <div class="upload-card">
+
+                <h3>Upload Leaf Image</h3>
+
+                <!-- Detection Method Selection -->
+                <div class="detection-method">
+
+                    <button type="button"
+                            id="uploadModeBtn"
+                            class="method-btn active">
+                        📁 Upload Image
+                    </button>
+
+                    <button type="button"
+                            id="cameraModeBtn"
+                            class="method-btn">
+                        📷 Live Camera
+                    </button>
+
+                </div>
+
+                <!-- Prediction Form -->
+                <form id="predictionForm">
+
+                    <!-- Image Upload Section -->
+                    <div id="uploadSection"
+                         class="upload-area">
+
+                        <div class="upload-icon">
+                            📷
+                        </div>
+
+                        <p>Choose a tomato leaf image</p>
+
+                        <input type="file"
+                               id="imageInput"
+                               name="image"
+                               accept=".jpg,.jpeg,.png">
+
+                        <img id="imagePreview"
+                             alt="Uploaded leaf preview"
+                             hidden>
+
+                        <small>
+                            Supported formats: JPG, JPEG, PNG
+                        </small>
+
+                    </div>
+
+                    <!-- Live Camera Section -->
+                    <div id="cameraSection"
+                         class="camera-section"
+                         hidden>
+
+                        <h3>Live Camera Preview</h3>
+
+                        <p class="camera-instruction">
+                            Position the tomato leaf clearly
+                            in front of the camera.
+                        </p>
+
+                        <!-- Camera Preview -->
+                        <div class="camera-preview">
+
+                            <video id="cameraVideo"
+                                   autoplay
+                                   playsinline
+                                   muted>
+                            </video>
+
+                            <canvas id="cameraCanvas"
+                                    hidden>
+                            </canvas>
+
+                            <img id="capturedImage"
+                                 alt="Captured tomato leaf"
+                                 hidden>
+
+                        </div>
+
+                        <!-- Camera Controls -->
+                        <div class="camera-controls">
+
+                            <button type="button"
+                                    id="startCameraBtn">
+                                Start Camera
+                            </button>
+
+                            <button type="button"
+                                    id="captureBtn"
+                                    disabled>
+                                Capture Image
+                            </button>
+
+                            <button type="button"
+                                    id="retakeBtn"
+                                    hidden>
+                                Retake Image
+                            </button>
+
+                            <button type="button"
+                                    id="stopCameraBtn">
+                                Stop Camera
+                            </button>
+
+                        </div>
+
+                        <!-- Camera Status -->
+                        <p id="cameraStatus"
+                           aria-live="polite">
+                        </p>
+
+                    </div>
+
+                    <!-- CNN Model Selection -->
+                    <label for="modelSelect">
+                        Select CNN Model
+                    </label>
+
+                    <select id="modelSelect"
+                            name="model">
+
+                        <option value="EfficientNetB0">
+                            EfficientNetB0 (Recommended)
+                        </option>
+
+                        <option value="ResNet50">
+                            ResNet50
+                        </option>
+
+                        <option value="MobileNetV2">
+                            MobileNetV2
+                        </option>
+
+                        <option value="all">
+                            Compare All Models
+                        </option>
+
+                    </select>
+
+                    <!-- Prediction Button -->
+                    <button type="submit"
+                            id="predictButton">
+                        Detect Disease
+                    </button>
+
+                </form>
+
+                <!-- Loading Message -->
+                <p id="loadingMessage" hidden>
+                    Analyzing leaf image...
+                </p>
+
+                <!-- Error Message -->
+                <p id="errorMessage" hidden></p>
+
+            </div>
+
+            <!-- Prediction Panel -->
+            <div class="result-card">
+
+                <h3>Prediction Result</h3>
+
+                <!-- Empty Result -->
+                <div id="emptyResult">
+
+                    <div class="result-icon">
+                        🌿
+                    </div>
+
+                    <p>
+                        Upload or capture an image
+                        to view the prediction result.
+                    </p>
+
+                </div>
+
+                <!-- Individual Model Prediction -->
+                <div id="predictionResult" hidden>
+
+                    <p>Predicted Disease</p>
+
+                    <h2 id="diseaseName"></h2>
+
+                    <p>Confidence Score</p>
+
+                    <h2 id="confidenceScore"></h2>
+
+                    <p>
+                        Model Used:
+                        <strong id="usedModel"></strong>
+                    </p>
+
+                    <h3>Class Probabilities</h3>
+
+                    <div id="probabilityChart"></div>
+
+                </div>
+
+                <!-- Multi-Model Prediction Result -->
+                <div id="multiModelResult" hidden>
+
+                    <h3 class="multi-model-title">
+                        Multi-Model Disease Analysis
+                    </h3>
+
+                    <p class="multi-model-description">
+                        Prediction results for the same leaf image.
+                    </p>
+
+                    <!-- Multi-Model Cards -->
+                    <div id="multiModelCards"
+                         class="multi-model-grid">
+                    </div>
+
+                    <!-- Model Agreement -->
+                    <div id="modelAgreement"
+                         class="agreement-card"
+                         hidden>
+                    </div>
+
+                    <!-- Confidence Disclaimer -->
+                    <p class="confidence-disclaimer">
+                        Highest confidence does not necessarily
+                        indicate the most accurate prediction.
+                    </p>
+
+                </div>
+
+                <div id="pdfReportSection" hidden>
+
+    <button type="button" id="downloadReportBtn"
+            class="download-report-btn">
+
+        Download PDF Report
+
+    </button>
+
+    <p id="reportMessage"></p>
+
+</div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+<!-- Disease Information Section -->
+<section id="diseaseInfoSection"
+         class="disease-info-section"
+         hidden>
+
+    <h2>Disease Information & Recommendations</h2>
+
+    <div class="disease-info-container">
+
+        <h3 id="infoDiseaseName"></h3>
+
+        <p id="infoDescription"></p>
+
+        <div class="disease-info-grid">
+
+            <div class="disease-info-card">
+                <h3>🔍 Symptoms</h3>
+                <ul id="infoSymptoms"></ul>
+            </div>
+
+            <div class="disease-info-card">
+                <h3>🦠 Causes</h3>
+                <p id="infoCauses"></p>
+            </div>
+
+            <div class="disease-info-card">
+                <h3>🛡️ Prevention</h3>
+                <ul id="infoPrevention"></ul>
+            </div>
+
+            <div class="disease-info-card">
+                <h3>📋 Recommended Actions</h3>
+                <ul id="infoRecommendations"></ul>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Plant Health History -->
+
+<section id="plantHistorySection"
+         class="plant-history-section">
+
+    <h2>🌱 Plant Health History</h2>
+
+    <p class="history-subtitle">
+        Save and monitor your tomato plant
+        detection records over time.
+    </p>
+
+    <div class="history-container">
+
+        <!-- Save Detection Record -->
+
+        <div class="history-save-card">
+
+            <h3>Save Detection Record</h3>
+
+            <p id="historyPrediction">
+                No prediction available.
+                Please detect a leaf first.
+            </p>
+
+            <form id="historyForm">
+
+                <label for="plantId">
+                    Plant ID
+                </label>
+
+                <input type="text"
+                       id="plantId"
+                       placeholder="e.g. TOMATO-001"
+                       maxlength="50"
+                       required>
+
+                <small>
+                    Use the same Plant ID to monitor
+                    the same plant over time.
+                </small>
+
+                <button type="submit"
+                        id="saveHistoryBtn"
+                        disabled>
+                    Save Detection Record
+                </button>
+
+            </form>
+
+            <p id="historyMessage"
+               role="status"></p>
+
+        </div>
+
+        <!-- Detection History -->
+
+        <div class="history-record-card">
+
+            <h3>Detection History</h3>
+
+            <div class="history-search">
+
+                <input type="text"
+                       id="searchPlantId"
+                       placeholder="Search Plant ID...">
+
+                <button type="button"
+                        id="searchHistoryBtn">
+                    Search
+                </button>
+
+                <button type="button"
+                        id="showAllHistoryBtn">
+                    Show All
+                </button>
+
+            </div>
+
+            <div class="history-table-wrapper">
+
+                <table class="history-table">
+
+                    <thead>
+                        <tr>
+                            <th>Plant ID</th>
+                            <th>Date & Time</th>
+                            <th>Prediction</th>
+                            <th>Confidence</th>
+                            <th>Model</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="historyTableBody">
+
+                        <tr>
+                            <td colspan="6">
+                                No detection records yet.
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+    <!-- Supported Disease Classes -->
+    <section class="disease-section">
+
+        <h2>Supported Disease Classes</h2>
+
+        <div class="disease-grid">
+
+            <div class="disease-card">
+
+                <h3>🌱 Healthy</h3>
+
+                <p>
+                    Healthy tomato leaf condition.
+                </p>
+
+            </div>
+
+            <div class="disease-card">
+
+                <h3>🍂 Early Blight</h3>
+
+                <p>
+                    Dark spots with concentric rings.
+                </p>
+
+            </div>
+
+            <div class="disease-card">
+
+                <h3>🍃 Late Blight</h3>
+
+                <p>
+                    Dark and irregular leaf lesions.
+                </p>
+
+            </div>
+
+            <div class="disease-card">
+
+                <h3>🌿 Leaf Mold</h3>
+
+                <p>
+                    Yellow patches and fungal growth.
+                </p>
+
+            </div>
+
+            <div class="disease-card">
+
+                <h3>🟡 Yellow Leaf Curl Virus</h3>
+
+                <p>
+                    Yellowing and curling of leaves.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+
+        <h2>About TomatoCare</h2>
+
+        <p>
+            TomatoCare is a deep learning-based website
+            developed to classify tomato leaf diseases
+            using transfer learning.
+        </p>
+
+        <p>
+            This project compares the performance of
+            ResNet50, MobileNetV2 and EfficientNetB0
+            in tomato leaf disease classification.
+        </p>
+
+        <p>
+            Users can upload tomato leaf images or
+            capture images directly using a camera
+            for disease classification.
+        </p>
+
+        <p>
+            Predictions are intended for educational
+            purposes and are not a confirmed plant diagnosis.
+        </p>
+
+    </section>
+
+
+<!-- Agricultural Chatbot -->
+
+<button type="button" id="chatToggle">
+    💬
+</button>
+
+<div id="chatWindow" hidden>
+
+    <div class="chat-header">
+
+        <div>
+            <h3>🌿 TomatoCare Assistant</h3>
+            <small>Your smart farming assistant</small>
+        </div>
+
+        <button type="button" id="closeChat">
+            ✕
+        </button>
+
+    </div>
+
+    <div id="chatContext">
+        No prediction selected
+    </div>
+
+    <div id="chatMessages">
+
+        <div class="bot-message">
+            Hello! I am your TomatoCare assistant.
+            Ask me about tomato diseases, symptoms,
+            prevention or plant care.
+        </div>
+
+    </div>
+
+    <div class="quick-questions">
+
+        <button type="button"
+                data-question="What are the symptoms?">
+            Symptoms
+        </button>
+
+        <button type="button"
+                data-question="What causes this disease?">
+            Causes
+        </button>
+
+        <button type="button"
+                data-question="How can I prevent this disease?">
+            Prevention
+        </button>
+
+        <button type="button"
+                data-question="What should I do?">
+            Plant Care
+        </button>
+
+    </div>
+
+    <form id="chatForm">
+
+        <input type="text"
+               id="chatInput"
+               placeholder="Ask about tomato diseases..."
+               maxlength="1000"
+               autocomplete="off"
+               required>
+
+        <button type="submit" id="sendChat">
+            ➤
+        </button>
+
+    </form>
+
+</div>
+
+
+    <!-- Footer -->
+    <footer>
+
+        <p>© 2026 TomatoCare | CSC649 Project</p>
+
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='script.js') }}">
+    </script>
+
+</body>
+</html>
