@@ -20,7 +20,6 @@ __pycache__/
 *.sqlite3
 
 # Trained models
-*.keras
 *.h5
 
 # Backup files
